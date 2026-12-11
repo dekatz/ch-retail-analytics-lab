@@ -1,0 +1,33 @@
+# Python 3.12 – Umgebung: conda create -n lab -c conda-forge python=3.12 google-cloud-sdk
+
+# dbt (W1-2) mit BigQuery und Snowflake
+dbt-core~=1.12.8
+dbt-bigquery~=1.12.5
+dbt-snowflake~=1.12.6
+
+# BigQuery und Snowflake direkt aus Python
+google-cloud-bigquery~=3.47.2
+pandas-gbq~=0.35.6
+db-dtypes~=1.9.0
+snowflake-connector-python~=5.3.0
+pyarrow~=26.0.1
+
+# Analyse, Huff-Modell, Experiment (W3-6)
+pandas~=3.1.2
+numpy~=2.5.5
+scipy~=1.18.1
+
+# Kafka-Client für den lokalen Docker-Broker (W7)
+confluent-kafka~=2.16.2
+
+# Dashboard (W8)
+streamlit~=1.68.0
+plotly~=7.2.0
+
+# Qualität und CI (W8): Tests und SQL-Prüfung
+pytest~=9.2.0
+sqlfluff~=4.6.0
+sqlfluff-templater-dbt~=4.6.0
+
+# Zugangsdaten aus einer .env-Datei lesen
+python-dotenv~=1.2.4
