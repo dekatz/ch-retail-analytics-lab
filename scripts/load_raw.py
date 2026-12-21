@@ -3,7 +3,7 @@ import duckdb
 def load_raw_tables(
     db_path: str, 
     csv_files: list[str]) -> duckdb.DuckDBPyConnection:
-    # Lädt CSV-Dateien aus `data/` als `raw_`-Tabellen in DuckDB.
+    """Lädt CSV-Dateien aus `data/` als `raw_`-Tabellen in DuckDB."""
 
     con = duckdb.connect(db_path)
 
