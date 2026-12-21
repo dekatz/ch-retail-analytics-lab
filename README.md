@@ -1,7 +1,7 @@
 ## Promo-Response und Preiselastizität als Proxy unter Preisdruck
 
 ### Kontext
-Schweizer Konsumenten sind 2026/27 extrem preissensitiv. Detailhändler stehen unter Margendruck und müssen Sortimentsprofitabilität steuern. Echte Stückpreise sind in öffentlichen Transaktionsdaten selten verfügbar. Deshalb arbeiten wir mit messbaren Proxies und kombinieren zwei Quellen.
+Schweizer Konsumenten sind 2026/27 extrem preissensitiv. Detailhändler stehen unter Margendruck und müssen Sortimentsprofitabilität steuern. Echte Stückpreise sind in öffentlichen Transaktionsdaten selten verfügbar. Deshalb arbeiten wir mit messbaren Proxies und analysieren zwei Quellen getrennt.
 
 ### Problemformulierung
 Welche Stores und Produktfamilien reagieren am stärksten auf Preisimpulse?  
@@ -52,7 +52,6 @@ dbt-Modelle für beide Quellen → aggregierte Kennzahlen (Promo-Lift, Elastizit
 
 - [ ] Favorita-Modul `stg_promo_response`
 - [ ] UCI-Modul `stg_price_elasticity`
-- [ ] Gemeinsames Dashboard mit beiden Proxies
 - [ ] Dokumentation der Annahmen und Transfer-Logik
 
 ### Datenquellen und Lizenzen
@@ -70,6 +69,17 @@ dbt-Modelle für beide Quellen → aggregierte Kennzahlen (Promo-Lift, Elastizit
 **OSM-Supermarktstandorte Schweiz**  
 - Quelle: OpenStreetMap  
 - Lizenz: Open Database License (ODbL) 1.0 (Attribution erforderlich)
+
+**Zusätzliche Datenquelle: Google Trends (Zeitverlauf, Unterregionen & Städte)**
+- Quelle: Google Trends ([Explore-Ansicht](https://trends.google.com/trends/explore?date=2013-01-01%202017-08-15&geo=EC&q=trabajo,empleo,comprar))
+- Suchbegriffe: `trabajo`, `empleo`, `comprar`
+- Region: Ecuador (`EC`) – inkl. Aufschlüsselung nach **Unterregion (Subregion)** und **Stadt (City)**
+- Kategorie: Alle Kategorien
+- Zeitraum: 1. Januar 2013 – 15. August 2017
+- Enthaltene CSV-Exporte: Interesse im Zeitverlauf, Unterregion (`geoMap.csv`), Stadt (`geoMap.csv` / Stadt-Export)
+- Abgerufen am: `21.12.2026`
+- Methodischer Hinweis: Die Werte in den CSV-Dateien (Zeitverlauf, Unterregionen und Städte) stellen ein relatives Suchinteresse auf einer Skala von `0` bis `100` für den Zeitraum `2013-01-01` bis `2017-08-15` in Ecuador dar – nicht die absoluten Suchanfragen. Werte wie `<1` weisen auf ein sehr geringes relatives Suchvolumen hin, und fehlende Werte in der Städte-Ansicht bedeuten, dass für diese Orte nicht genügend Daten vorlagen.
+- Lizenz: keine offene Lizenz; Nutzung gemäss [Google-Nutzungsbedingungen](https://policies.google.com/terms), Quellenangabe «Google Trends» erforderlich.
 
 **Hinweis**  
 Die Daten dienen ausschliesslich der Methodenentwicklung und Demonstration. Bei Veröffentlichung oder Portfolio-Nutzung die jeweiligen Lizenzen und Zitationspflichten beachten.
