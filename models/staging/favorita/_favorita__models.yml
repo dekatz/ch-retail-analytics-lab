@@ -1,0 +1,15 @@
+version: 2
+models:
+  - name: stg_favorita__train
+    description: "Bereinigte Spalten aus lab.main.raw_train"
+    columns:
+      - name: id
+        description: "Primary key"
+        data_tests: [unique, not_null]
+
+  - name: stg_favorita__stores
+    description: "Bereinigte Spalten aus lab.main.raw_stores"
+    columns:
+      - name: store_nbr
+        description: "Primary key"
+        data_tests: [unique, not_null]

@@ -1,0 +1,11 @@
+version: 2
+sources:
+   - name: favorita
+     description: "Zeitreihen und Metadaten der Favorita-Filialen in Ecuador."
+     database: lab
+     schema: main
+     tables:
+        - name: raw_train
+          description: "Die Trainingsdaten, bestehend aus Zeitreihen der einzelnen Merkmale."
+        - name: raw_stores
+          description: "Metadaten zu Filialen."
