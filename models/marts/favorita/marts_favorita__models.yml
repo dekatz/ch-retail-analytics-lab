@@ -1,0 +1,52 @@
+version: 2
+models:
+  - name: marts_favorita__sales
+    description: >
+      Naiver Promo-Lift pro Family, genau eine Zeile pro Family (33 Zeilen).
+      Vergleicht den durchschnittlichen Absatz pro Store-Tag mit und ohne Promo.
+      Gebaut nur aus den Staging-Modellen.
+      Methoden-Demo, keine echten Schweizer Transaktionsdaten.
+    config:
+      materialized: table
+    columns:
+      - name: family
+        description: "Produktfamilie. Primary key, eine Zeile pro Familie."
+        data_tests: [unique, not_null]
+
+      - name: store_days
+        description: "Anzahl der Filial-Tag-Kombinationen der Familie im Trainingszeitraum."
+
+      - name: promo_store_days
+        description: "Filial-Tage mit mindestens einem promotionsfaehigen Artikel (onpromotion > 0)."
+
+      - name: regular_store_days
+        description: "Filial-Tage ohne Promotion (onpromotion = 0)."
+
+      - name: total_sales
+        description: "Summe der Verkaeufe der Familie ueber alle Filialen und Tage."
+
+      - name: first_sale_date
+        description: "Fruehester Verkaufsdatum der Familie."
+
+      - name: last_sale_date
+        description: "Spaetestes Verkaufsdatum der Familie."
+
+      - name: avg_sales_promo
+        description: >
+          Durchschnittlicher Absatz pro Filial-Tag MIT Promotion.
+          Berechnet als AVG(sales) WHERE onpromotion > 0.
+          NULL, wenn es keine solchen Tage gibt.
+
+      - name: avg_sales_regular
+        description: >
+          Durchschnittlicher Absatz pro Filial-Tag OHNE Promotion.
+          Berechnet als AVG(sales) WHERE onpromotion = 0.
+          NULL, wenn es keine solchen Tage gibt.
+
+      - name: promo_lift
+        description: "Naiver Promo-Lift als Anteil. NULL, wenn es keine Promo-Store-Tage gibt (z. B. BOOKS)."
+        data_tests:
+          - not_null:
+              config:
+                where: "promo_store_days > 0"
+
