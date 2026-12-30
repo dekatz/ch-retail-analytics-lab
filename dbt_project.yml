@@ -1,4 +1,5 @@
 name: "ch_retail_analytics_lab"
 profile: "ch_retail_analytics_lab"
 model-paths: ["models"]
-
+vars:
+  min_promo_store_days: 100

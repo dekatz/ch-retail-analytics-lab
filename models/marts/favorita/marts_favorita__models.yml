@@ -13,23 +13,8 @@ models:
         description: "Produktfamilie. Primary key, eine Zeile pro Familie."
         data_tests: [unique, not_null]
 
-      - name: store_days
-        description: "Anzahl der Filial-Tag-Kombinationen der Familie im Trainingszeitraum."
-
       - name: promo_store_days
         description: "Filial-Tage mit mindestens einem promotionsfaehigen Artikel (onpromotion > 0)."
-
-      - name: regular_store_days
-        description: "Filial-Tage ohne Promotion (onpromotion = 0)."
-
-      - name: total_sales
-        description: "Summe der Verkaeufe der Familie ueber alle Filialen und Tage."
-
-      - name: first_sale_date
-        description: "Fruehester Verkaufsdatum der Familie."
-
-      - name: last_sale_date
-        description: "Spaetestes Verkaufsdatum der Familie."
 
       - name: avg_sales_promo
         description: >
@@ -49,4 +34,13 @@ models:
           - not_null:
               config:
                 where: "promo_store_days > 0"
+
+      - name: is_low_sample
+        description: "True, wenn die Family weniger Promo-Store-Tage hat als die Variable min_promo_store_days (100). Der Lift ist dann unsicher."
+        data_type: boolean
+        data_tests:
+          - not_null
+
+      - name: lift_rank
+        description: "Rang nach promo_lift (1 = höchster Lift). NULL bei unsicheren Families (is_low_sample = true)."
 
