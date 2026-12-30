@@ -50,12 +50,11 @@ promo_split as (
 
 ),
 
--- Lift und Markierung pro Store-Family-Tag berechnen
+-- Naiven Lift pro Store-Typ berechnen
 with_lift as (
 
     select
         *,
-        -- naiver Lift als Anteil, NULL ohne Promo-Tage (z. B. BOOKS)
         (avg_sales_promo - avg_sales_regular)
             / nullif(avg_sales_regular, 0)                          as promo_lift
     from promo_split

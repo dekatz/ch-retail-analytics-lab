@@ -10,7 +10,7 @@ models:
       materialized: table
     columns:
       - name: family
-        description: "Produktfamilie. Primary key, eine Zeile pro Familie."
+        description: "Produkt-Family. Primary key, eine Zeile pro Family."
         data_tests: [unique, not_null]
 
       - name: promo_store_days
@@ -44,3 +44,33 @@ models:
       - name: lift_rank
         description: "Rang nach promo_lift (1 = höchster Lift). NULL bei unsicheren Families (is_low_sample = true)."
 
+  - name: marts_favorita__sales_by_store_type
+    description: >
+      Naiver Promo-Lift pro Store-Typ, genau eine Zeile pro Store-Typ (5 Zeilen).
+      Methoden-Demo, keine echten Schweizer Transaktionsdaten.
+    config:
+      materialized: table
+    columns:
+      - name: store_type
+        description: "Store-Typ. Primary key, eine Zeile pro Store-Typ."
+        data_tests: [unique, not_null]
+
+      - name: promo_store_days
+        description: "Anzahl Store-Family-Tage mit Promo (onpromotion > 0)."
+
+      - name: avg_sales_promo
+        description: >
+          Durchschnittlicher Absatz pro Store-Family-Tag MIT Promotion.
+          Berechnet als AVG(sales) WHERE onpromotion > 0.
+          NULL, wenn es keine solchen Tage gibt.
+
+      - name: avg_sales_regular
+        description: >
+          Durchschnittlicher Absatz pro Store-Family-Tag OHNE Promotion.
+          Berechnet als AVG(sales) WHERE onpromotion = 0.
+          NULL, wenn es keine solchen Tage gibt.
+
+      - name: promo_lift
+        description: "Naiver Promo-Lift pro Store-Typ. Er fasst alle Families zusammen."
+        data_tests:
+          - not_null
