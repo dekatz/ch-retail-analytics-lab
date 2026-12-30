@@ -1,6 +1,7 @@
 .env
 profiles.yml
 TODO.md
+draft/
 data/
 paper/
 output/
@@ -12,3 +13,4 @@ __pycache__/
 *.duckdb
 *.pdf
 *.csv
+dbt_internal_packages/
