@@ -50,9 +50,37 @@ Absatzzahlen oder Preisniveaus aus Ecuador oder UK auf Schweizer Filialen. Nur d
 ### Pipeline und Status
 dbt-Modelle für beide Quellen → aggregierte Kennzahlen (Promo-Lift, Elastizität) → Power BI Dashboard → später Mapping auf OSM-Standorte.
 
-- [ ] Favorita-Modul `stg_promo_response`
-- [ ] UCI-Modul `stg_price_elasticity`
+- [x] Rohdaten in DuckDB laden (`raw_train`, `raw_stores`)
+- [x] Staging `stg_favorita__train` und `stg_favorita__stores` mit Tests
+- [x] Mart `marts_favorita__sales` (naiver Promo-Lift)
+- [ ] zweiter Mart
+- [ ] BigQuery als Produktionsziel
+- [ ] UCI-Elastizität, Power BI (Februar)
 - [ ] Dokumentation der Annahmen und Transfer-Logik
+
+
+### Warehouse-Diagramm
+```mermaid
+flowchart LR
+    subgraph Rohdaten in DuckDB
+        raw_train
+        raw_stores
+    end
+
+    subgraph Staging Modell
+        raw_train --> stg_favorita__train
+        raw_stores --> stg_favorita__stores
+    end
+
+    subgraph Marts Modell
+        stg_favorita__train --> marts_favorita__sales
+        stg_favorita__stores --> marts_favorita__sales
+    end
+```
+
+### Methode
+
+Der naive Promo-Lift wird als Anteil berechnet in den `marts_favorita__sales` Modell: (durchschnittlicher Absatz an Store-Tagen mit Promo − durchschnittlicher Absatz an Store-Tagen ohne Promo) geteilt durch den durchschnittlichen Absatz an Store-Tagen ohne Promo. Wenn `is_low_sample` wahr ist (`promo_store_days` < 100), wird der Lift weiterhin angezeigt, aber als unzuverlässig gekennzeichnet und aus der Rangliste ausgeschlossen. Hinweis «Methoden-Demo, keine echten Schweizer Transaktionsdaten».
 
 ### Datenquellen und Lizenzen
 
