@@ -27,3 +27,7 @@
    - Keine Namen von Arbeitgebern, für die ich nicht gearbeitet habe.
 
 6. **Fertig-Kriterium:** Fertig, wenn jeder Abschnitt prüfbare Regeln hat und Mentor die Datei vor dem Commit geprüft hat.
+
+7. **Vor jedem Commit**
+   - `git diff` lesen und jede geänderte Zeile gegen Spec und Issue prüfen: nicht mehr, nicht weniger.
+   - Bei kopierten Dateien: jede übernommene Spalte, jeden CTE und jeden Kommentar einzeln begründen; was die Spec nicht verlangt, fliegt raus.
