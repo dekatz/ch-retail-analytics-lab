@@ -10,19 +10,7 @@ with train as (
 
 ),
 
-stores as (
-
-    select
-        store_nbr,
-        city,
-        state,
-        store_type,
-        cluster
-    from {{ ref('stg_favorita__stores') }}
-
-),
-
--- Eine Zeile pro family × store × date, mit den zugehörigen store-metadaten
+-- Eine Zeile pro family × store × date
 daily as (
 
     select
@@ -31,15 +19,8 @@ daily as (
         train.date,
         train.sales,
         train.onpromotion,
-        stores.city,
-        stores.state,
-        stores.store_type,
-        stores.cluster,
         case when train.onpromotion > 0 then 1 else 0 end as is_promoted
     from train
-    left join stores
-        on train.store_nbr = stores.store_nbr
-
 ),
 
 -- Durchschnittlicher Absatz pro family, aufgeteilt nach avg_sales_promo und avg_sales_regular
@@ -47,14 +28,9 @@ promo_split as (
 
     select
         family,
-        count(*)                                                        as store_days,
         sum(is_promoted)                                                as promo_store_days,
-        count(*) - sum(is_promoted)                                     as regular_store_days,
         avg(case when is_promoted = 1 then sales end)                   as avg_sales_promo,
-        avg(case when is_promoted = 0 then sales end)                   as avg_sales_regular,
-        sum(sales)                                                      as total_sales,
-        min(date)                                                       as first_sale_date,
-        max(date)                                                       as last_sale_date
+        avg(case when is_promoted = 0 then sales end)                   as avg_sales_regular
     from daily
     group by family
 
