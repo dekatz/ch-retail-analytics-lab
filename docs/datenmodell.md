@@ -27,5 +27,5 @@ Beide Marts zeigen einen naiven Promo-Lift (Methoden-Demo). `marts_favorita__sal
 
 | Modell | Quelle | Granularität | Materialisierung |
 |-------|--------|-------|-----------------|
-| marts_favorita__sales | stg_favorita__train, stg_favorita__stores | Zeile pro `family` | table |
+| marts_favorita__sales | stg_favorita__train | Zeile pro `family` | table |
 | marts_favorita__sales_by_store_type | stg_favorita__train, stg_favorita__stores | Zeile pro `store_type` | table |

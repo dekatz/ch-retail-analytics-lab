@@ -53,7 +53,7 @@ dbt-Modelle für beide Quellen → aggregierte Kennzahlen (Promo-Lift, Elastizit
 - [x] Rohdaten in DuckDB laden (`raw_train`, `raw_stores`)
 - [x] Staging `stg_favorita__train` und `stg_favorita__stores` mit Tests
 - [x] Mart `marts_favorita__sales` (naiver Promo-Lift)
-- [x] zweiter Mart
+- [x] Mart `marts_favorita__sales_by_store_type` (naiver Promo-Lift pro Store-Typ)
 - [ ] BigQuery als Produktionsziel
 - [ ] UCI-Elastizität, Power BI (Februar)
 - [ ] Dokumentation der Annahmen und Transfer-Logik
@@ -74,7 +74,6 @@ flowchart LR
 
     subgraph Marts Modell
         stg_favorita__train --> marts_favorita__sales
-        stg_favorita__stores --> marts_favorita__sales
         stg_favorita__train --> marts_favorita__sales_by_store_type
         stg_favorita__stores --> marts_favorita__sales_by_store_type
     end
